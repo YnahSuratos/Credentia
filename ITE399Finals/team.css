@@ -1,0 +1,140 @@
+.team-page-wrapper {
+    margin-bottom: 40px;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.spec-card {
+    background-color: var(--bg-color); 
+    border: 1px solid var(--inner-box-bg); 
+    border-left: 8px solid var(--accent-orange); 
+    padding: 30px 20px;  /*height and taba*/
+    min-height: 260px; /*force lumaki*/
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.spec-header h3 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--dark-green);
+    line-height: 1.2;
+}
+
+.spec-card h4 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    padding-bottom: 10px;
+    padding-right: 18px;
+    color: var(--light-green);
+}
+
+.spec-card p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    padding-right: 20px;
+    text-align: justify;
+    color: var(--light-green);
+}
+
+.team-grid {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 50px; 
+    margin-top: 40px;
+}
+
+.team-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--inner-box-bg);
+    padding: 25px; 
+    flex: 0 1 calc((100% - 100px) / 3); /*calculate 3 cards per row based on new 50px gaps*/
+    max-width: 350px; /*capsize*/
+    min-width: 240px; 
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--dark-green);
+    margin-bottom: 15px; 
+}
+
+.team-photo {
+    background-color: #e5e0d8; 
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    margin-bottom: 20px; 
+    position: relative; /*anchor for absolute overlay*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+}
+
+.team-photo img {
+    width: 110%;
+    height: 111%;
+    object-fit: contain; /*stop img cut*/
+}
+
+.team-social-overlay {
+    position: absolute;
+    bottom: 15px; 
+    left: 15px;  /*icon direction <*/
+    display: flex;
+    gap: 15px;
+}
+
+.team-photo:hover .team-social-overlay {
+    opacity: 1;
+}
+
+.team-social-overlay a {
+    background-color: var(--dark-green); 
+    color: var(--bg-color); 
+    width: 45px;
+    height: 45px;
+    border-radius: 50%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.3rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.team-social-overlay a:hover {
+    background-color: var(--accent-orange); 
+    transform: scale(1.1); 
+}
+
+.portfolio-link {
+    text-align: center;
+    text-decoration: none;
+    color: var(--dark-green);
+    font-weight: bold;
+    font-size: 1.05rem;
+    transition: color 0.2s ease;
+    margin-top: auto; 
+}
+
+.portfolio-link:hover {
+    color: var(--accent-orange);
+}

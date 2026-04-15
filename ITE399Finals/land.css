@@ -1,0 +1,204 @@
+:root {
+    --dark-green: #1e3a2f;
+    --light-sage: #eef2f0;
+    --grid-line: #e3ebe2; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/*Left Panel*/
+.left-panel {
+    flex: 1.2;
+    background-color: var(--light-sage);
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px), 
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 150px 150px; /*for box adjustment*/
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.tit {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 6rem;
+    color: var(--dark-green);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 3px 10px #16251f71;
+}
+
+.sub {
+    font-family: 'ITC American Typewriter', 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #000;
+    margin-bottom: 1rem;
+}
+
+.desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 18px 45px;
+    background-color: var(--dark-green);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 15px;
+    font-family: 'ITC American Typewriter', 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #3b7749;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/*Right Panel*/
+.right-panel {
+    flex: 1;
+    background-color: #f5f4ee; 
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.graphcon {
+    position: relative;
+    width: 220%; 
+    flex-shrink: 0; 
+    transform: translate(-29%, 4%); 
+}
+
+.newspaper {
+    width: 100%; 
+    height: auto;
+    display: block; 
+    background-color: transparent;
+}
+
+.magnifier-wrapper {
+    position: absolute;
+    /*for pos*/
+    top: 16%; 
+    left: 9%; 
+    width: 97%; /*magnifier size*/
+    z-index: 10;
+    pointer-events: none;
+    animation: gentle-hover 8s ease-in-out infinite;
+}
+
+.magnifier-icon {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/*for movement*/
+@keyframes gentle-hover {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(15px, -10px);
+    }
+    50% {
+        transform: translate(5px, -20px);
+    }
+    75% {
+        transform: translate(-15px, -5px);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Stack the left and right panels vertically */
+    .container {
+        flex-direction: column;
+        height: auto;
+        overflow-x: hidden;
+    }
+
+    /* Center and shrink the header text */
+    .left-panel {
+        padding: 60px 20px;
+        flex: none;
+        width: 100%;
+    }
+
+    .tit {
+        font-size: 3rem; /* Shrink from 6rem so it doesn't cut off */
+        text-align: center;
+        width: 100%;
+    }
+
+    .sub {
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    /* Style the button to match your dark pill-shaped reference */
+    .btn {
+        background-color: #2d3e33; /* Darker green from your image */
+        border-radius: 50px;       /* Makes it a pill shape */
+        padding: 15px 40px;
+        font-size: 1rem;
+    }
+
+    /* Fix the Newspaper graphic area */
+    .right-panel {
+        flex: none;
+        width: 100%;
+        height: auto; 
+        background-color: transparent; 
+        display: flex;
+        align-items: flex-start; /* Anchors the graphic higher up so it doesn't sink */
+        justify-content: center; 
+        overflow: hidden; 
+    }
+
+    .graphcon {
+        width: 220%; /* Scaled back from 160%. Big enough to fill, small enough to stay in view */
+        max-width: none; 
+        transform: translate(-2%, -2%); 
+        position: relative;
+        display: flex;
+        justify-content: center;
+        margin: 0; 
+    }
+
+    .newspaper {
+        width: 100%; 
+        height: auto;
+        background-color: transparent; 
+        display: block;
+    }
+
+    .magnifier-wrapper {
+        top: 18%; 
+        left: 10%;
+        width: 95%; /* Keeps the magnifier scaled perfectly with the newspaper */
+    }
+}

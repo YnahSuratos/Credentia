@@ -1,0 +1,132 @@
+.about-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.about-card {
+    background-color: var(--bg-color);
+    padding: 30px;
+    padding-bottom: 10px;
+    border: 1px solid var(--inner-box-bg);
+    border-top: 12px solid var(--dark-green);
+}
+
+.about-card h2 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--dark-green);
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.about-card.first-card {
+    position: relative; /*absolute img anchor*/
+    display: block;     
+    overflow: hidden;   /*keep SVG from spilling outside card's borders */
+}
+
+.card-text {
+    width: 65%; /*avoid overlap*/
+    position: relative;
+    z-index: 2; /*keeps text clickable and above svg*/
+}
+
+.card-text p {
+    text-align: justify;
+    padding-right: 30px;
+    color: var(--light-green);
+}
+
+.card-icon {
+    position: absolute;
+    right: -400px;      /*tweak to move left/right*/
+    bottom: -90px;     /*tweak to move up/down*/
+    width: 900px;      /*size*/
+    height: auto;
+    z-index: 1;        /*put behind text*/
+}
+
+.about-card p {
+    color: var(--light-green);
+}
+
+.list-box {
+    margin-top: 15px;
+    margin-bottom: 0; 
+}
+
+.target-list {
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+.target-list li {
+    margin-bottom: 8px;
+}
+
+.target-list li:last-child {
+    margin-bottom: 0;
+}
+
+.about-section {
+    margin-bottom: 40px;
+}
+
+.about-content-box {
+    background-color: var(--bg-color);
+    padding: 30px 30px;
+    border: 1px solid var(--inner-box-bg);
+    border-top: none; 
+}
+
+.large-serif-heading {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.about-content-box p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--light-green);
+}
+
+/* Mobile View Overrides for About Page */
+@media (max-width: 768px) {
+    /* 1. Stack the two cards vertically instead of side-by-side */
+    .about-two-col {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+
+    /* 2. Give the text room to breathe */
+    .about-card {
+        padding: 25px 20px;
+    }
+
+    .card-text {
+        width: 100%; /* Expands text from 65% to full width */
+    }
+
+    .card-text p {
+        padding-right: 0; /* Removes the desktop padding to maximize screen space */
+        text-align: left; /* Justified text on mobile often creates ugly white gaps */
+    }
+
+    /* 3. Tame the giant 900px background icon */
+    .card-icon {
+        width: 750px;       /* Shrink it way down for mobile */
+        right: -300px;      /* Pull it closer so it's still visible */
+        bottom: -30px;
+        opacity: 0.15;      /* Fade it out slightly so the text stacked on top is easy to read */
+    }
+}

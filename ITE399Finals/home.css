@@ -1,0 +1,481 @@
+/*finalize logo, fix din text alignment sa cards)*/
+
+.hero-section {
+    margin-bottom: 40px;
+}
+
+.hero-content {
+    display: flex;
+    background-color: var(--bg-color);
+    padding: 40px;
+    gap: 40px;
+    border: 1px solid var(--inner-box-bg);
+}
+
+.logo {
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative; 
+}
+
+.hero-logo-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-logo-manual {
+    position: absolute;
+    width: 750px;       
+    top: 65%;           
+    left: 60%;          
+    transform: translate(-50%, -50%); 
+    height: auto;
+    object-fit: contain;
+    z-index: 10;
+}
+
+.hero-text h2 {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    line-height: 1.3;
+    color: var(--dark-green);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: var(--light-green);
+    text-align: justify;
+}
+
+.hero-actions {
+    display: block; 
+}
+
+.btn-primary, .btn-secondary {
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--dark-green);
+    color: #f5fff9;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    background-color: #3b7749;
+}
+
+.btn-secondary {
+    margin-top: 15px;
+}
+
+.status {
+    display: block; 
+    margin-top: 10px; 
+    margin-left: 10px; 
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--accent-green);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--bg-color);
+    padding: 20px;
+    border: 1px solid var(--inner-box-bg);
+}
+
+/* --- NEW CARD HEADER LAYOUT --- */
+.card-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--inner-box-bg);
+    height: 75px;}
+
+.card-main-header h3 {
+    margin-bottom: 0; /* Overrides the old 15px margin since the container handles spacing now */
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--dark-green);
+}
+
+/* Icon sizing for the new top-level placement */
+.card-main-header .icon-row {
+    display: flex;
+    gap: 8px;
+    margin: 0; 
+    height: 35px; /* Matches the single .icon-circle height perfectly */
+}
+
+.card-main-header .icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;  /* Keeps the wrapper nice and compact */
+    height: 35px;
+}
+
+.card-main-header .icon-circle i {
+    font-size: 1.1rem; /* Adjust this to scale the actual FontAwesome graphic up or down */
+}
+
+/* --- INNER CARD TEXT --- */
+.card-inner {
+    flex-grow: 1; /* This acts as a spring, pushing the bottom links perfectly in line! */
+    margin-bottom: 15px;
+}
+
+.card-inner h4 {
+    margin: 0 0 10px 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--dark-green);
+}
+
+/*icon area occupy same height*/
+.card-inner .icon-circle, 
+.card-inner .icon-row {
+    height: 55px; 
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+
+.card p {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    color: var(--light-green);
+}
+
+.card-link {
+    text-align: center;
+    text-decoration: none;
+    color: var(--accent-green);
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+}
+
+.card-link:hover {
+    color: var(--accent-orange);
+}
+
+.system-layout-section {
+    margin-bottom: 40px; 
+}
+
+/*hide radio buttons*/
+input[name="slide"] {
+    display: none;
+}
+
+.carousel-outer-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 20px auto;
+    max-width: 80%; /*pataba mo dto*/
+    padding: 0 40px;
+    position: relative;
+}
+
+.system-layout-content {
+    background-color: var(--bg-color, #fdfbf7); 
+    padding: 12px;
+    border: 1px solid var(--inner-box-bg, #e0dcd0);
+    width: 95%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.carousel-page-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--dark-green);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.carousel-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 850px;    
+    margin: 0 auto;
+    aspect-ratio: 17 / 10; /*keeps 'box' same as img*/
+    background-color: var(--inner-box-bg); 
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05); 
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    display: none;       
+}
+
+.carousel-counter {
+position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background-color: rgba(45, 66, 55, 0.85); 
+    color: var(--bg-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 0.9rem;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.arrow-container {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /*center pos*/
+    z-index: 10; /*layer*/
+}
+
+/*manual pos*/
+.arrow-container.left {
+    left: -70px; /*increase neg no push kaliwa*/
+}
+
+.arrow-container.right {
+    right: -70px; /*increase neg no to push kanan*/
+}
+
+.carousel-arrow {
+    background: none;
+    border: none;
+    font-size: 3.5rem; 
+    color: var(--accent-orange); 
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+}
+
+.carousel-arrow:hover {
+    color: var(--dark-green);
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+    padding: 5px;
+}
+
+.dot-label {
+    width: 12px;
+    height: 12px;
+    background-color: var(--inner-box-bg);
+    border: 1px solid var(--inner-box-bg); 
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot-label:hover {
+    background-color: var(--accent-green);
+    transform: scale(1.2);
+}
+
+/*highlight logic: checked spec radio, find nth dot and color*/
+#slide1:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(1),
+#slide2:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(2),
+#slide3:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(3),
+#slide4:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(4),
+#slide5:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(5),
+#slide6:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(6),
+#slide7:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(7),
+#slide8:checked ~ .system-layout-content .carousel-dots .dot-label:nth-child(8) {
+    background-color: var(--accent-orange); 
+    width: 24px; 
+    border-radius: 10px;
+}
+
+/*Interactive logic (radio method)*/
+.carousel-page-title,
+.carousel-image,
+.arrow-container.left .carousel-arrow,
+.arrow-container.right .carousel-arrow {
+    display: none;
+}
+
+/*show active title*/
+#slide1:checked ~ .system-layout-content .title1,
+#slide2:checked ~ .system-layout-content .title2,
+#slide3:checked ~ .system-layout-content .title3,
+#slide4:checked ~ .system-layout-content .title4,
+#slide5:checked ~ .system-layout-content .title5,
+#slide6:checked ~ .system-layout-content .title6,
+#slide7:checked ~ .system-layout-content .title7,
+#slide8:checked ~ .system-layout-content .title8 {
+    display: block;
+}
+
+/*show active img*/
+#slide1:checked ~ .system-layout-content .img1,
+#slide2:checked ~ .system-layout-content .img2,
+#slide3:checked ~ .system-layout-content .img3,
+#slide4:checked ~ .system-layout-content .img4,
+#slide5:checked ~ .system-layout-content .img5,
+#slide6:checked ~ .system-layout-content .img6,
+#slide7:checked ~ .system-layout-content .img7,
+#slide8:checked ~ .system-layout-content .img8 {
+    display: block;
+}
+
+/*show active left*/
+#slide1:checked ~ .arrow-container.left .control-1,
+#slide2:checked ~ .arrow-container.left .control-2,
+#slide3:checked ~ .arrow-container.left .control-3,
+#slide4:checked ~ .arrow-container.left .control-4,
+#slide5:checked ~ .arrow-container.left .control-5,
+#slide6:checked ~ .arrow-container.left .control-6,
+#slide7:checked ~ .arrow-container.left .control-7,
+#slide8:checked ~ .arrow-container.left .control-8 {
+    display: block;
+}
+
+/*show active right*/
+#slide1:checked ~ .arrow-container.right .control-1,
+#slide2:checked ~ .arrow-container.right .control-2,
+#slide3:checked ~ .arrow-container.right .control-3,
+#slide4:checked ~ .arrow-container.right .control-4,
+#slide5:checked ~ .arrow-container.right .control-5,
+#slide6:checked ~ .arrow-container.right .control-6,
+#slide7:checked ~ .arrow-container.right .control-7,
+#slide8:checked ~ .arrow-container.right .control-8 {
+    display: block;
+}
+
+/*dynamic update page number change*/
+#slide1:checked ~ .system-layout-content .carousel-counter::after { content: "1 / 8"; }
+#slide2:checked ~ .system-layout-content .carousel-counter::after { content: "2 / 8"; }
+#slide3:checked ~ .system-layout-content .carousel-counter::after { content: "3 / 8"; }
+#slide4:checked ~ .system-layout-content .carousel-counter::after { content: "4 / 8"; }
+#slide5:checked ~ .system-layout-content .carousel-counter::after { content: "5 / 8"; }
+#slide6:checked ~ .system-layout-content .carousel-counter::after { content: "6 / 8"; }
+#slide7:checked ~ .system-layout-content .carousel-counter::after { content: "7 / 8"; }
+#slide8:checked ~ .system-layout-content .carousel-counter::after { content: "8 / 8"; }
+
+@media (max-width: 768px) {
+    /* Hero Section Mobile Overrides */
+    .hero-content {
+        flex-direction: column; 
+        padding: 20px;
+        gap: 10px; /* Squeezes the logo and the text underneath much closer together */
+    }
+
+    .logo {
+        width: 200%; 
+        height: auto; /* Kills the 300px desktop height */
+        min-height: unset; /* Removes any forced minimum height causing dead space */
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .hero-logo-wrapper {
+        height: auto; /* Stops the wrapper from forcing extra vertical space */
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-logo-manual {
+        position: relative; 
+        width: 100%;         
+        max-width: 400px; /* Keeps the logo at a reasonable mobile size */
+        top: auto;        /* Resets desktop positioning */
+        left: auto;
+        transform: translate(-26%, 0);  /* Completely strips the desktop offset */
+        margin: 0;
+        display: block;
+    }
+
+    /* Optional: Center the text under the logo for a cleaner mobile look */
+    .hero-text {
+        text-align: justify;
+        font-size: 0.5rem;
+    }
+
+    /* 3. Stack the Information Cards */
+    .cards-grid {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+
+/* System Layout Carousel */
+    .carousel-outer-wrapper {
+        max-width: 100%;
+        padding: 0 25px; /* Added extra padding on the sides so the image doesn't cover the arrows */
+    }
+
+    .arrow-container {
+        display: block; /* Bring the arrows back! */
+    }
+
+    /* Pull the arrows inside the screen boundaries */
+    .arrow-container.left {
+        left: 0px; 
+    }
+
+    .arrow-container.right {
+        right: 0px; 
+    }
+
+    /* Shrink the arrows slightly so they don't take up too much screen space */
+    .carousel-arrow {
+        font-size: 2.5rem; 
+    }
+
+    .carousel-image-container {
+        aspect-ratio: 4 / 3; 
+    }
+
+    .carousel-dots {
+        gap: 8px; /* Squeezes the dots much closer together */
+        flex-wrap: wrap; /* If the screen is super small, this lets them drop to a second row neatly instead of breaking out of the box */
+        padding: 5px 0;
+        width: 100%;
+    }
+
+    .dot-label {
+        width: 10px; /* Shrinks the default dots slightly */
+        height: 10px;
+    }
+}

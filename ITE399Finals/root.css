@@ -1,0 +1,338 @@
+:root {
+    /*colors*/
+    --dark-green: #1e3a2f;
+    --light-green: #2a502e;
+    --accent-green: #254932;
+    --accent-orange: #bd5a2a;
+    --bg-color: #f8f5e2;
+    --inner-box-bg: #e9e4d4;
+    
+    /*text and grid*/
+    --text-dark: #1e3a2f;
+    --grid-line: rgba(30, 58, 47, 0.08); 
+    
+    /*fonts*/
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Roboto', sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #eef2f0;
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px), 
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 150px 150px; 
+    padding: 20px 40px;
+}
+
+/*Header*/
+.site-header {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 6rem;
+    color: var(--dark-green);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 3px 10px #16251f71;
+}
+
+.title a {
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 6rem;
+    color: var(--dark-green);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.meta-bar {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+/*header alignment*/
+.meta-bar span:first-child {
+    flex: 1;
+    text-align: left; 
+}
+
+.meta-bar span:last-child {
+    flex: 1;
+    text-align: right; 
+}
+
+.sub {
+    font-weight: bold;
+    flex: 0 1 auto;
+    text-align: center;
+}
+
+/*Nav*/
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    border-top: 2px solid var(--text-dark);
+    border-bottom: 2px solid var(--text-dark);
+    padding: 10px 0;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover {
+    background-color: var(--dark-green);
+    color: var(--bg-color);
+}
+
+/*Shared Comps*/
+.section-banner {
+    background-color: var(--accent-green);
+    color: #f5fff9;
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.card-inner {
+    background-color: var(--inner-box-bg);
+    padding: 20px;
+    border-left: 8px solid var(--accent-orange);
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+.card-inner h4 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--accent-green);
+    margin: 40px 0;
+}
+
+.icon-circle {
+    background-color: var(--accent-orange);
+    color: var(--bg-color);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+    text-decoration: none; 
+}
+
+.icon-circle.small {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+    margin-bottom: 0;
+    margin-top: 2px;
+}
+
+.icon-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/*Footer*/
+.site-footer {
+    border-top: 1px solid var(--accent-green);
+    margin-top: 40px;
+    padding-top: 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns:1.5fr 1.2fr 1fr;;
+    gap: 40px;
+}
+
+.footer-col {
+    padding: 0 20px;
+    border-right: 1px solid var(--inner-box-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-col:last-child {
+    border-right: none;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    position: relative; /* Anchor for the absolute logo */
+    height: 50px;       /* Keeps the footer row height stable */
+    margin-bottom: 15px;
+}
+
+.footer-logo-container {
+    width: 50px;        /* Reserved space for the logo */
+    height: 100%;
+    position: relative;
+}
+
+.floating-footer-logo {
+    position: absolute;
+    top: -50%;         
+    left: -50px;          
+    width: 170px;      
+    height: auto;       /*maintain ratio*/
+    z-index: 5;
+    pointer-events: none; 
+}
+
+.footer-logo-text {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--dark-green);
+    margin-left: 12px; 
+}
+
+.footer-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    color: var(--light-green);
+}
+
+.footer-desc:last-of-type {
+    margin-bottom: 0;
+}
+
+.footer-col h4 {
+    font-family: var(--font-serif);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: var(--light-green);
+}
+
+.contact-details {
+    list-style: none;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-top: 10px;
+    color: var(--light-green);
+}
+
+.footer-links {
+    list-style: none;
+    line-height: 1.8;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--light-green);
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-orange);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid var(--accent-green);
+    margin-top: 30px;
+    padding-top: 10px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    /* 1. Reduce body padding to free up screen width */
+    body {
+        padding: 15px; 
+    }
+
+    /* 2. Target the exact desktop class to force the title to shrink */
+    .site-header .title a {
+        font-size: 2.5rem; 
+        letter-spacing: 0.05em; /* Reduces the wide spacing on small screens */
+    }
+
+    /* 3. Stack the Meta Bar neatly */
+    .meta-bar {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .meta-bar span, .meta-bar .sub {
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    /* 4. Allow Nav Links to wrap to a second line instead of bleeding off screen */
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* 5. Stack Footer columns */
+    .footer-grid {
+        grid-template-columns: 1fr; 
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footer-col {
+        border-right: none;
+        border-bottom: 1px solid var(--inner-box-bg);
+        padding-bottom: 20px;
+    }
+
+    
+    .icon-row {
+        justify-content: center; 
+    }
+    
+    .floating-footer-logo {
+        display: none; /* Often best to hide decorative overlapping elements on mobile */
+    }
+}
